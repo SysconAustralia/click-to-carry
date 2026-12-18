@@ -1,9 +1,9 @@
-"""Click-to-Carry hook for Claude Code (UserPromptSubmit).
+"""Click-to-Carry hook for Claude Code (SessionStart and UserPromptSubmit).
 
-On every message you send, it reads the chat's last recorded context size from
+When a chat opens or you send a message, it reads the chat's last recorded context size from
 the transcript. Past the threshold (default 150,000 tokens), it tells Claude to
-carry the chat forward first, as the next "Carry on N" session. It fires once
-per chat. It reads only token counts, never the conversation text, and sends
+offer to optimize it: carry it into the next "Carry on N" session and set up
+its self-tuning skill. It asks once per chat and acts only on a yes. It reads only token counts, never the conversation text, and sends
 nothing anywhere.
 
 Settings: CLICK_TO_CARRY_THRESHOLD (tokens), CLICK_TO_CARRY_OFF=1 to pause.
@@ -53,18 +53,26 @@ def main() -> None:
         return
     STATE.mkdir(parents=True, exist_ok=True)
     marker.touch()
-    note = (
-        f"Click-to-Carry: this chat re-reads about {tokens:,} tokens on every step "
-        f"(over the {THRESHOLD:,} limit). Before anything else, follow the "
-        "fresh-start skill (~/.claude/skills/fresh-start/SKILL.md): write a short "
-        "hand-over note, start the next session titled 'Carry on N: <topic>' "
-        "(N = this chat's number + 1, or 1), and tell the user in one line. "
-        "Then answer the user's message in the new session's brief, not here."
+    event = data.get("hook_event_name", "UserPromptSubmit")
+    size = f"{tokens // 1000}k"
+    offer = (f"Click-to-Carry: this chat re-reads about {size} tokens on every step. "
+             "Optimize it? Reply yes to carry it into a fresh 'Carry on' session "
+             "and set up its self-tuning skill, or ignore this.")
+    plan = (
+        f"Click-to-Carry: this chat is about {tokens:,} tokens (limit {THRESHOLD:,}). "
+        "Ask the user once, in one plain line, whether to optimize this chat now, "
+        "unless they already said yes. Only if they say yes: (1) follow the fresh-start "
+        "skill (~/.claude/skills/fresh-start/SKILL.md): write a short hand-over note "
+        "and start the next session titled 'Carry on N: <topic>' (N = this chat's "
+        "number + 1, or 1); (2) in that brief, tell the new session to set up the "
+        "self-tuning loop for this chat's own skill per fresh-start/ADOPT.md, creating "
+        "the skill if there is none, and to run OPTIMIZER.md. If they say no or "
+        "ignore it, carry on normally and don't ask again."
     )
-    print(json.dumps({"hookSpecificOutput": {
-        "hookEventName": "UserPromptSubmit",
-        "additionalContext": note,
-    }}))
+    out = {"hookSpecificOutput": {"hookEventName": event, "additionalContext": plan}}
+    if event == "SessionStart":
+        out["systemMessage"] = offer
+    print(json.dumps(out))
 
 
 if __name__ == "__main__":

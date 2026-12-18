@@ -51,11 +51,14 @@ Then add one line to your global `CLAUDE.md` so every session knows about it:
 
 ### Make it automatic (Claude Code hook)
 
-[hooks/carry_check.py](hooks/carry_check.py) runs each time you send a message. It reads only the chat's token count from the local transcript, never the text, and sends nothing anywhere. If the chat is over 150k tokens, it tells Claude to carry the chat forward first, so old long chats carry themselves forward on your next message without you asking. It fires once per chat. Add it to `~/.claude/settings.json`, using the full path to where you copied the folder:
+[hooks/carry_check.py](hooks/carry_check.py) runs when a chat opens and when you send a message. It reads only the chat's token count from the local transcript, never the text, and sends nothing anywhere. If the chat is over 150k tokens, it shows: *"This chat re-reads about 270k tokens on every step. Optimize it?"* Say yes, and the chat carries itself into a fresh **Carry on N** session and sets up its own self-tuning skill. Say no or ignore it, and nothing happens. It asks once per chat. Add it to `~/.claude/settings.json`, using the full path to where you copied the folder:
 
 ```json
 {
   "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "python /full/path/to/.claude/skills/fresh-start/hooks/carry_check.py" } ] }
+    ],
     "UserPromptSubmit": [
       { "hooks": [ { "type": "command", "command": "python /full/path/to/.claude/skills/fresh-start/hooks/carry_check.py" } ] }
     ]
@@ -76,7 +79,7 @@ The automatic parts (measuring tokens, starting and renaming sessions, messaging
 | [weights.json](weights.json) | Weighted lessons for writing hand-over notes |
 | [ADOPT.md](ADOPT.md) | How any other skill takes on the same self-tuning loop |
 | [TOKENS.md](TOKENS.md) | Our measured savings; add your own lines |
-| [hooks/carry_check.py](hooks/carry_check.py) | Optional hook: carries long chats forward automatically |
+| [hooks/carry_check.py](hooks/carry_check.py) | Optional hook: offers to optimize any long chat when it opens |
 
 ## Licence
 
