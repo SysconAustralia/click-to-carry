@@ -18,7 +18,7 @@ Every step of an AI chat re-reads the whole conversation. A chat at 300k tokens 
 3. **Nest.** One loop's output (the token log and the tuned weights) is the next loop's input, so each Carry on starts a little smarter than the last.
 4. **Spread.** Any other skill can take on the same loop with its own weights, log and targets ([ADOPT.md](ADOPT.md)).
 5. **Skill first.** A chat also carries on when the work changes, not only when it gets heavy. Before handing over, it merges what it learned into the skill for the next task, so a new chat rarely needs an old one.
-6. **Two rows per topic.** The new chat archives the older ones itself (archiving can be undone). It keeps only **Carry on 1–N (archive)** and the live chat under it, and adds a line to an index note (`CARRY_INDEX_<topic>.md`). Ask "go back to Carry on 8" and it finds that chat in the index and brings it back.
+6. **Two rows per topic.** The new chat archives the older ones itself (archiving can be undone). It keeps only **Archive Carry on 1–N** and the live chat under it, and adds a line to an index note (`CARRY_INDEX_<topic>.md`). Ask "go back to Carry on 8" and it finds that chat in the index and brings it back.
 7. **Quiet by default.** It acts without asking, except for risky or irreversible steps: deleting, spending, publishing, sending, changing settings.
 
 ```

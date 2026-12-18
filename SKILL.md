@@ -43,7 +43,7 @@ Act without asking: carry on, archive and rename carried-forward chats, nudge ch
 
 ## Two rows per topic
 
-- **Archive the chain.** Once Carry on N+1 has logged and optimized, it archives every older chat of the chain (`archive_session`, which can be undone) except the newest previous one, Carry on N. It renames that one **Carry on 1–N: <topic> (archive)** ("Carry on 1: <topic> (archive)" when N = 1). The list then shows two rows: the archive row and the live chat under it.
+- **Archive the chain.** Once Carry on N+1 has logged and optimized, it archives every older chat of the chain (`archive_session`, which can be undone) except the newest previous one, Carry on N. It renames that one **Archive Carry on 1–N: <topic>** ("Archive Carry on 1: <topic>" when N = 1). The list then shows two rows: the archive row and the live chat under it.
 - **Index** `CARRY_INDEX_<topic>.md`, in the notes folder named in the hand-over note, one line per chat:
   `| N | date | session id | hand-over note path | one-line summary | skills/lessons changed |`
 - **Going back.** "Go back to Carry on 8": read the index, then `unarchive_session` for that id, or `search_session_transcripts` to quote it. No need to ask.
