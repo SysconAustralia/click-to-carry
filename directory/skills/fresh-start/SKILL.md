@@ -21,13 +21,9 @@ Nothing checks the chat for you, so check it yourself at natural pauses: after y
 - Past about 150k tokens, offer once, in one line: "This chat re-reads about <N>k tokens on every step. Carry it into a fresh chat?"
 - On a yes, carry on (steps below). If declined, offer once more near 200k. Never more than that.
 
-## Where things live
-
-This skill's own files are fixed: read them, never edit them, and never edit other skills. Everything that changes goes in the **notes folder** (the session's shared notes folder, or one the user names): hand-over notes, `CARRY_INDEX_<topic>.md`, `TOKENS_LOG.md` (copy the table from `TOKENS.md` on first use) and `lessons.json` (copy `weights.json` on first use).
-
 ## Ask first
 
-Ask the user in one line and wait for a yes before you start a new session, archive, unarchive or rename any chat, or do anything to a chat other than this one. Writing the hand-over note, the token log, the index and the lessons file in the notes folder needs no asking. Never send messages to other chats: list the long ones for the user and say they can type "carry on" there.
+Ask the user in one line and wait for a yes before you start a new session, archive, unarchive or rename any chat, or do anything to a chat other than this one. Writing your own notes, the token log, the index and `weights.json` on the user's computer needs no asking. Never send messages to other chats: list the long ones for the user and say they can type "carry on" there.
 
 ## Steps
 
@@ -36,8 +32,8 @@ Ask the user in one line and wait for a yes before you start a new session, arch
    - **One self-contained job** (a cover, a design check, a script): give it to a fresh agent whose brief names the skill to follow and the files to use.
    - **New task, or over ~150k:** carry forward (steps 3-6).
    - **Neither:** stay; `/compact` is lighter when the user is at the keyboard.
-3. **Keep what was learned.** Put new steps and gotchas in the hand-over note and tune `lessons.json` in the notes folder. If a skill file should change, show the user the lines and let them decide.
-4. **Write the hand-over note** in the shared notes folder, ~1,300 tokens or less, facts only, applying the active lessons in `lessons.json`:
+3. **Merge what was learned into the skill.** Before handing over, write new steps and gotchas into the topic's skill and tune its `weights.json` (`ADOPT.md`). No skill yet: write a small one next to this one.
+4. **Write the hand-over note** in the shared notes folder, ~1,300 tokens or less, facts only, applying the active lessons in `weights.json`:
    ```
    # Hand-over: <topic>: Carry on N (<date>)
    Run get_usage first, before reading anything else.
@@ -49,7 +45,7 @@ Ask the user in one line and wait for a yes before you start a new session, arch
    ## Rules       what to ask about, what never to do, what not to redo
    ```
 5. **Start the new session** once the user says yes: ask in one line, "Start a new session to carry this on: <title>?", then `start_session` (initiation "user_asked", context "fresh", title **<topic>: Carry on N**; N is the last number in this chain + 1, an unnumbered chat means N = 1). Its brief opens: "Carrying forward from <old session>: read <note path> first. You are <topic>: Carry on N; if your title doesn't say so, rename yourself (`set_session_title`, "self")." The old session stops working on the moved task. **Voice call:** if the user is on a voice call started from this chat, end with a line said plainly: "Your voice call stays with this chat and will stop here. To keep talking, start the call again in <topic>: Carry on N" (link the new chat). A call can't move between chats by itself.
-6. **The new session logs, optimizes and tidies:** a line in `TOKENS_LOG.md` (date, move, tokens per step before, after = its first `get_usage`, note size), a line in the index, then `OPTIMIZER.md`, which also offers to archive the chain (its step 5).
+6. **The new session logs, optimizes and tidies:** a line in `TOKENS.md` (date, move, tokens per step before, after = its first `get_usage`, note size), a line in the index, then `OPTIMIZER.md`, which also offers to archive the chain (its step 5).
 
 ## Two rows per topic
 
@@ -61,5 +57,7 @@ Ask the user in one line and wait for a yes before you start a new session, arch
 ## Nested skills that improve themselves
 
 - **One hub, many small skills.** This skill is the hub. Each kind of work keeps its own small skill; a session reads only the one for its job, never a copy.
-- **Learn forward.** After each job, what was learned goes in the hand-over note and `lessons.json`, so the next chat starts from it. Skill files change only when the user edits them.
+- **Learn back.** After each job, write what was learned into the skill used, plus a line in its log. The next fresh agent starts from the improved file.
 - **A budget, not growth.** Each SKILL.md stays under about 900 words. Lessons are weighted, never deleted (`OPTIMIZER.md`, a PCT loop): what helps gains weight; what changes nothing rests below 0.3 and comes back if its problem returns. Rare detail goes in a sub-file.
+
+**Any skill can join:** [ADOPT.md](ADOPT.md) gives a skill its own weights, log and targets.

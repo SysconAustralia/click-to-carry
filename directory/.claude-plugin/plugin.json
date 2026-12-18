@@ -1,7 +1,7 @@
 {
   "name": "click-to-carry",
   "displayName": "Click-to-Carry",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Save millions of tokens: carry a long Claude chat into a fresh one (44-75% fewer tokens on every step), keep two rows per topic, and let it tune itself as it goes. Claude offers to carry on at about 150k tokens (no automatic hook).",
   "author": {
     "name": "Syscon Australia",
