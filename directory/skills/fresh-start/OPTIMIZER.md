@@ -2,14 +2,14 @@
 
 This runs in every new Carry on session, right after its tokens are logged, and whenever the user asks to "optimize the chats". It works as a perceptual control loop: **perceive** a number, compare it with its **reference**, **act** to close the gap, then tune **weights** so the next loop acts better. It takes about eight tool calls. Report the result in two short sentences.
 
-Each Carry on N is one loop. Its output (the TOKENS.md line and the updated weights) is the input to Carry on N+1, so the loops nest down the chain: 1 → 2 → 3 → … A new number is made only when a chat passes its reference.
+Each Carry on N is one loop. Its output (the `TOKENS_LOG.md` line and the updated `lessons.json`, both in the notes folder) is the input to Carry on N+1, so the loops nest down the chain: 1 → 2 → 3 → … A new number is made only when a chat passes its reference.
 
 ## References (targets)
 
 | Perception | Reference |
 |---|---|
 | Tokens per step in a chat | under ~150k |
-| Fresh start, first `get_usage` | at or below the lowest "after" figure in TOKENS.md |
+| Fresh start, first `get_usage` | at or below the lowest "after" figure in `TOKENS_LOG.md` |
 | Hand-over note | ~1,300 tokens or less |
 | User questions the note should have answered | 0 |
 
@@ -22,16 +22,16 @@ Each Carry on N is one loop. Its output (the TOKENS.md line and the updated weig
 
 ## 2. Compare this hand-over with its references, then tune weights
 
-Lessons live in `weights.json`, each with a weight from 0 to 1. A skill keeps all its lessons; only their weights change.
+Lessons live in `lessons.json` in the notes folder (first use: copy this skill's `weights.json` there), each with a weight from 0 to 1. A skill keeps all its lessons; only their weights change.
 - **A lesson that was followed and its number met the reference:** +0.2 (max 1).
 - **Followed, but the number did not move:** −0.1.
 - **The number missed its reference and no lesson covers why:** add a new lesson at 0.5 ("note must list X", "measure before reading Y").
 - **Weight 0.3 or more:** active, applied when writing the next note.
 - **Below 0.3:** resting. It is kept but not read by default. It goes back to active if its problem shows up again.
 
-## 3. Same loop for every skill used in this chat
+## 3. Other skills used in this chat
 
-For each skill the chat used, read the last lines of its log. Apply the same rule to that skill's own gains or lessons, such as a design skill's `gains.json`: raise what helped, lower what didn't, and never delete. Write one line in that skill's log.
+If another skill's steps cost extra rounds or tokens, tell the user in one line what could change in it. Don't edit it.
 
 ## 4. Shrink the fixed cost
 

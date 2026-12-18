@@ -14,4 +14,4 @@ Tokens per step = what the chat re-reads on every step. Measured with the Claude
 
 About 75k of each "after" figure is the app's own fixed setup (tools, connectors, skills), not the note. The same design job run with and without the design skill used about the same tokens (0–3% fewer) but finished 27–36% faster, in one round fewer.
 
-Add your own line after each carry-forward. The optimizer reads this table.
+This file is fixed. Copy the table to `TOKENS_LOG.md` in your notes folder and add your own lines there; the optimizer reads that copy.
