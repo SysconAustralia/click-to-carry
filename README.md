@@ -4,7 +4,13 @@
 
 **Save millions of tokens.** Carry a long AI chat forward into a fresh one, with 44–75% fewer tokens on every step, and let it tune itself as it goes. It's a free skill for Claude Code and other agents that read skills, from [Syscon Australia](https://sysconaustralia.com.au).
 
-**Quick install (Claude desktop app):** download [click-to-carry-plugin.zip](https://github.com/SysconAustralia/click-to-carry/raw/main/click-to-carry-plugin.zip), then in Claude open **Customize → Plugins → Upload plugin** and choose that zip. Don't upload GitHub's green "Download ZIP" of the whole repo: it holds two plugin files and is refused. Then, in any long chat, type **"carry on"**.
+**Quick install (Claude desktop app), 3 steps:**
+
+1. Click **[Download click-to-carry-plugin.zip](https://github.com/SysconAustralia/click-to-carry/raw/main/click-to-carry-plugin.zip)**. Don't unzip it.
+2. In Claude, open **Customize → Plugins → Upload plugin** and choose that zip as it is.
+3. In any long chat, type **"carry on"**.
+
+Use only that link. GitHub's green **Code → Download ZIP** button gives you the whole project (two plugin versions, pictures, hooks), and Claude refuses it.
 
 ## Why
 
