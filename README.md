@@ -1,3 +1,5 @@
+<img src="images/click-to-carry-logo.png" alt="Click-to-Carry logo: a faded chat bubble carried by an arrow into a fresh chat bubble with a loop inside" width="128">
+
 # Click-to-Carry
 
 **Carry a long AI chat forward into a fresh one, and let it tune itself as it goes.** It's a free skill for Claude Code and other agents that read skills, from [Syscon Australia](https://sysconaustralia.com.au).
