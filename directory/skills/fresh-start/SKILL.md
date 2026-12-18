@@ -7,7 +7,7 @@ description: Save tokens by moving work out of a long chat - hand a design or bu
 
 Every step of a chat re-reads its whole history, so a long chat pays its full size again on each step. Moving the work into a fresh context with only what it needs saves tokens. Small skill files make that possible: **skill first, not tokens.** A new chat should start from the skill for its next task, not from an old chat.
 
-Session tools named here (`get_usage`, `start_session`, `set_session_title`, `list_sessions`, `archive_session`, `unarchive_session`, `search_session_transcripts`, `SendMessage`) are the Claude desktop app's (Code tab). Where they don't exist, do the same steps by hand: open a new chat, paste the note, rename and archive the old chats.
+Session tools named here (`get_usage`, `start_session`, `set_session_title`, `list_sessions`, `archive_session`, `unarchive_session`, `search_session_transcripts`) are the Claude desktop app's (Code tab). Where they don't exist, do the same steps by hand: open a new chat, paste the note, rename and archive the old chats.
 
 ## When it starts
 
@@ -21,9 +21,9 @@ Nothing checks the chat for you, so check it yourself at natural pauses: after y
 - Past about 150k tokens, offer once, in one line: "This chat re-reads about <N>k tokens on every step. Carry it into a fresh chat?"
 - On a yes, carry on (steps below). If declined, offer once more near 200k. Never more than that.
 
-## Quiet by default
+## Ask first
 
-Act without asking: carry on, archive and rename carried-forward chats, nudge chats, tune weights, write notes and the index. Ask only for risky or irreversible steps: deleting, spending, publishing, sending to people, changing settings.
+Ask the user in one line and wait for a yes before you start a new session, archive, unarchive or rename any chat, or do anything to a chat other than this one. Writing your own notes, the token log, the index and `weights.json` on the user's computer needs no asking. Never send messages to other chats: list the long ones for the user and say they can type "carry on" there.
 
 ## Steps
 
@@ -44,15 +44,15 @@ Act without asking: carry on, archive and rename carried-forward chats, nudge ch
    ## Open items  in priority order
    ## Rules       what to ask about, what never to do, what not to redo
    ```
-5. **Start the new session** without asking: one line, "Starting a new session to carry this on: <title>", then `start_session` (initiation "user_asked", context "fresh", title **<topic>: Carry on N**; N is the last number in this chain + 1, an unnumbered chat means N = 1). Its brief opens: "Carrying forward from <old session>: read <note path> first. You are <topic>: Carry on N; if your title doesn't say so, rename yourself (`set_session_title`, "self")." The old session stops working on the moved task. **Voice call:** if the user is on a voice call started from this chat, end with a line said plainly: "Your voice call stays with this chat and will stop here. To keep talking, start the call again in <topic>: Carry on N" (link the new chat). A call can't move between chats by itself.
-6. **The new session logs, optimizes and tidies:** a line in `TOKENS.md` (date, move, tokens per step before, after = its first `get_usage`, note size), a line in the index, then `OPTIMIZER.md`, which also archives the chain (its step 5).
+5. **Start the new session** once the user says yes: ask in one line, "Start a new session to carry this on: <title>?", then `start_session` (initiation "user_asked", context "fresh", title **<topic>: Carry on N**; N is the last number in this chain + 1, an unnumbered chat means N = 1). Its brief opens: "Carrying forward from <old session>: read <note path> first. You are <topic>: Carry on N; if your title doesn't say so, rename yourself (`set_session_title`, "self")." The old session stops working on the moved task. **Voice call:** if the user is on a voice call started from this chat, end with a line said plainly: "Your voice call stays with this chat and will stop here. To keep talking, start the call again in <topic>: Carry on N" (link the new chat). A call can't move between chats by itself.
+6. **The new session logs, optimizes and tidies:** a line in `TOKENS.md` (date, move, tokens per step before, after = its first `get_usage`, note size), a line in the index, then `OPTIMIZER.md`, which also offers to archive the chain (its step 5).
 
 ## Two rows per topic
 
-- **Archive the chain.** Once Carry on N+1 has logged and optimized, it archives every older chat of the chain (`archive_session`, which can be undone) except the newest previous one, Carry on N. It renames that one **<topic>: Carry on 1–N (archive)** ("<topic>: Carry on 1 (archive)" when N = 1). The list then shows two rows: the archive row and the live chat under it.
+- **Archive the chain.** Once Carry on N+1 has logged and optimized, it asks the user first, then archives every older chat of the chain (`archive_session`, which can be undone) except the newest previous one, Carry on N. It renames that one **<topic>: Carry on 1–N (archive)** ("<topic>: Carry on 1 (archive)" when N = 1). The list then shows two rows: the archive row and the live chat under it.
 - **Index** `CARRY_INDEX_<topic>.md`, in the notes folder named in the hand-over note, one line per chat:
   `| N | date | session id | hand-over note path | one-line summary | skills/lessons changed |`
-- **Going back.** "Go back to Carry on 8": read the index, then `unarchive_session` for that id, or `search_session_transcripts` to quote it. No need to ask.
+- **Going back.** "Go back to Carry on 8": read the index, then ask the user before you `unarchive_session` that id, or `search_session_transcripts` to quote it.
 
 ## Nested skills that improve themselves
 

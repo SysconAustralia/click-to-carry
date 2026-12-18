@@ -20,4 +20,4 @@ Read only the active lessons (0.3 and above) when starting a job, so the skill s
 
 ## Chain it
 
-When the work changes or the chat passes ~150k tokens, follow fresh-start. First merge what this chat learned into the skill and its `weights.json`, then write a hand-over note that names the skill, start **Carry on N+1**, and have the new session run `OPTIMIZER.md`. The next loop starts from the skill, not from the old chat, which is archived and listed in the topic's index.
+When the work changes or the chat passes ~150k tokens, follow fresh-start. First merge what this chat learned into the skill and its `weights.json`, then write a hand-over note that names the skill, ask the user before you start **Carry on N+1**, and have the new session run `OPTIMIZER.md`. The next loop starts from the skill, not from the old chat, which is listed in the topic's index and archived once the user says yes.

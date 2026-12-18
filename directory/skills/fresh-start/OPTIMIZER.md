@@ -16,8 +16,8 @@ Each Carry on N is one loop. Its output (the TOKENS.md line and the updated weig
 ## 1. Perceive and act on all the chats
 
 - `mcp__ccd_session_mgmt__list_sessions` {"linked": true}, then `get_usage` for each session that is not archived.
-- **Over the reference and idle:** send it one line with `SendMessage`: "You are at <n>k tokens. Please run the fresh-start skill and carry on as the next Carry on session." Never message a session that is working or waiting on the user.
-- **Already carried forward** (a "Carry on" session was started from it): don't nudge it. Step 5 archives it.
+- **Over the reference:** list it for the user with its size, and say they can type "carry on" in that chat. Never send messages to other chats yourself.
+- **Already carried forward** (a "Carry on" session was started from it): don't list it. Step 5 offers to archive it.
 - **Finished, idle a day or more, and not part of a chain:** list it for the user as one to archive.
 
 ## 2. Compare this hand-over with its references, then tune weights
@@ -31,7 +31,7 @@ Lessons live in `weights.json`, each with a weight from 0 to 1. A skill keeps al
 
 ## 3. Same loop for every skill used in this chat
 
-For each skill the chat used (design-loop, click-to-frame, shorts-production…), read the last lines of its log. Apply the same rule to that skill's own gains or lessons, such as design-loop's `gains.json`: raise what helped, lower what didn't, and never delete. Write one line in that skill's log.
+For each skill the chat used, read the last lines of its log. Apply the same rule to that skill's own gains or lessons, such as a design skill's `gains.json`: raise what helped, lower what didn't, and never delete. Write one line in that skill's log.
 
 ## 4. Shrink the fixed cost
 
@@ -39,8 +39,8 @@ About 75k of every fresh start is the app's own setup: tools, connectors, skills
 
 ## 5. Tidy the chain: two rows per topic
 
-Done without asking (the user's standing choice; archiving can be undone):
+Ask the user in one line and wait for a yes before you archive or rename anything (archiving can be undone). The index needs no asking.
 - **Index.** Add this chat's line to `CARRY_INDEX_<topic>.md` (path in the hand-over note; create it in the notes folder if missing, with a line for each older chat of the chain): `| N | date | session id | hand-over note path | one-line summary | skills/lessons changed |`.
-- **Archive.** `archive_session` every older chat of this chain except the newest previous one, Carry on N. Never archive a chat that is working or waiting on the user; leave it and say so. Archiving a chat also archives its idle side sessions, so Carry on N may go with it: `unarchive_session` it straight after. If auto mode blocks the archive, ask the user once.
-- **Rename** Carry on N to "<topic>: Carry on 1–N (archive)" (N = 1: "<topic>: Carry on 1 (archive)").
+- **Archive**, after a yes: `archive_session` every older chat of this chain except the newest previous one, Carry on N. Never archive a chat that is working or waiting on the user; leave it and say so. Archiving a chat also archives its idle side sessions, so Carry on N may go with it: tell the user, and `unarchive_session` it if they agree.
+- **Rename**, after a yes: Carry on N to "<topic>: Carry on 1–N (archive)" (N = 1: "<topic>: Carry on 1 (archive)").
 - **Check** with `list_sessions` {"linked": true} that the topic shows two rows.

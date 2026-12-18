@@ -17,7 +17,7 @@
       "id": "measure-first",
       "text": "Run get_usage before reading the note, TOKENS.md or OPTIMIZER.md, so the after figure is comparable.",
       "weight": 0.7,
-      "evidence": "Reading first added ~9k on 18 Dec; measuring first in the KDP carry-on gave the lowest after figure, 116.9k."
+      "evidence": "Reading first added ~9k on 18 Dec; measuring first in a book publishing carry-on gave the lowest after figure, 116.9k."
     }
   ]
 }
