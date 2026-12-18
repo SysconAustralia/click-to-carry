@@ -1,0 +1,23 @@
+{
+  "_how": "Lessons for writing hand-over notes and starting a carry-on. Weight 0-1: +0.2 when followed and the target was met, -0.1 when followed and nothing moved, new lessons start at 0.5. Below 0.3 = resting (kept, not read by default). Never delete.",
+  "lessons": [
+    {
+      "id": "note-size",
+      "text": "Keep the note at or under ~1,300 tokens: facts, paths, live URLs, open items. No history.",
+      "weight": 0.7,
+      "evidence": "Notes of ~1,100-1,300 gave after figures of 116.9k-119.2k (18 Dec)."
+    },
+    {
+      "id": "rules-in-note",
+      "text": "Put standing rules and deploy commands in the note so the new session needs no file reads before its first task.",
+      "weight": 0.5,
+      "evidence": "Added 18 Dec, not yet tested."
+    },
+    {
+      "id": "measure-first",
+      "text": "Run get_usage before reading the note, TOKENS.md or OPTIMIZER.md, so the after figure is comparable.",
+      "weight": 0.7,
+      "evidence": "Reading first added ~9k on 18 Dec; measuring first in the KDP carry-on gave the lowest after figure, 116.9k."
+    }
+  ]
+}

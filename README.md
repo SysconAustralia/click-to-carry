@@ -1,0 +1,64 @@
+# Click-to-Carry
+
+**Carry a long AI chat forward into a fresh one, and let it tune itself as it goes.** It's a free skill for Claude Code and other agents that read skills, from [Syscon Australia](https://sysconaustralia.com.au).
+
+## Why
+
+Every step of an AI chat re-reads the whole conversation. A chat at 300k tokens pays for 300k tokens on every single step, even for a one-line reply. Click-to-Carry keeps chats short without losing the work.
+
+## How it works
+
+1. **Carry on.** When a chat passes about 150k tokens, the agent writes a short hand-over note (~1,300 tokens: facts, file paths, open items, rules, no history). It then starts a new session titled **Carry on 1: <topic>**. The next one is **Carry on 2**, then **3**, and so on.
+2. **Optimize.** Each new session runs a small optimizer built as a **perceptual control (PCT) loop**: perceive a number, compare it with its target, act, then tune.
+   - It checks every open chat and nudges any long, idle one to carry on the same way.
+   - It compares its own fresh-start token count and note size with their targets.
+   - It tunes **weighted lessons**. A lesson that helped gains weight. One that changed nothing loses weight and rests, but it is never deleted, and it comes back if its problem returns.
+3. **Nest.** One loop's output (the token log and the tuned weights) is the next loop's input, so each Carry on starts a little smarter than the last.
+4. **Spread.** Any other skill can take on the same loop with its own weights, log and targets ([ADOPT.md](ADOPT.md)).
+
+```
+Carry on 1  →  Carry on 2  →  Carry on 3  →  (Carry on 4 only if needed)
+ ↻ perceive      ↻ perceive      ↻ perceive
+   compare         compare         compare
+   act             act             act
+   tune weights    tune weights    tune weights
+        └────────── shared weighted lessons + token log ──────────┘
+```
+
+## Results so far
+
+Four real carry-forwards (18 Dec 2026), measured with the Claude desktop app's context meter:
+
+| Chat | Tokens per step before | After | Saved |
+|---|---|---|---|
+| Website tools and connector | 320,472 | 118,166 | 63% |
+| Video production | 295,874 | 119,191 | 60% |
+| Website traffic | 227,916 | 128,304 | 44% |
+| Book publishing | 300,728 | 116,937 | 61% |
+
+About 75k of each "after" figure is the app's own fixed setup (tools, connectors, skills), not the note. These are our results from four runs, not a guarantee. Details are in [TOKENS.md](TOKENS.md).
+
+## Install
+
+Copy this folder into your skills folder as `fresh-start`:
+- Claude Code: `~/.claude/skills/fresh-start/` (Windows: `C:\Users\<you>\.claude\skills\fresh-start\`)
+
+Then add one line to your global `CLAUDE.md` so every session knows about it:
+
+> When a session's context passes about 150k tokens, follow the `fresh-start` skill and carry the chat forward as "Carry on N: <topic>".
+
+The automatic parts (measuring tokens, starting and renaming sessions, messaging other chats) use the Claude desktop app's session tools. In any other chat app, do the same steps by hand: copy the note into a new chat and name it Carry on N.
+
+## Files
+
+| File | What it is |
+|---|---|
+| [SKILL.md](SKILL.md) | The steps: measure, hand over, start Carry on N, log, optimize |
+| [OPTIMIZER.md](OPTIMIZER.md) | The PCT loop that runs in every new Carry on session |
+| [weights.json](weights.json) | Weighted lessons for writing hand-over notes |
+| [ADOPT.md](ADOPT.md) | How any other skill takes on the same self-tuning loop |
+| [TOKENS.md](TOKENS.md) | Our measured savings; add your own lines |
+
+## Also by Syscon Australia
+
+[Click-to-Frame](https://github.com/SysconAustralia/click-to-frame) is a set of free photo tools: frames, cut-outs, logo mock-ups and text on photos, with a connector for Claude.

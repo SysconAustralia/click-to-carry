@@ -1,0 +1,15 @@
+# Token log (our results)
+
+Tokens per step = what the chat re-reads on every step. Measured with the Claude desktop app's `get_usage`, 18 Dec 2026.
+
+| Move | Before (per step) | After (per step) | Note size | Saved |
+|---|---|---|---|---|
+| Carry-forward: tools site and connector chat | 320,472 | 118,166 | ~1,300 | 63% |
+| Carry-forward: video production chat | 295,874 | 119,191 | ~1,100 | 60% |
+| Carry-forward: website traffic chat | 227,916 | 128,304 | ~1,300 | 44% (measured after reading three files; ~9k higher) |
+| Carry-forward: book publishing chat | 300,728 | 116,937 | ~1,300 | 61% (measured first; lowest figure) |
+| Design job in a fresh agent + design skill, vs the long chat | ~240k–320k | ~125k for the whole job | skill ~650 | about half or more |
+
+About 75k of each "after" figure is the app's own fixed setup (tools, connectors, skills), not the note. The same design job run with and without the design skill used about the same tokens (0–3% fewer) but finished 27–36% faster, in one round fewer.
+
+Add your own line after each carry-forward. The optimizer reads this table.
