@@ -1,6 +1,6 @@
 # Optimizer: a PCT control loop
 
-This runs in every new Carry on session, right after its tokens are logged, and whenever the user asks to "optimize the chats". It works as a perceptual control loop: **perceive** a number, compare it with its **reference**, **act** to close the gap, then tune **weights** so the next loop acts better. It takes about five tool calls. Report the result in two short sentences.
+This runs in every new Carry on session, right after its tokens are logged, and whenever the user asks to "optimize the chats". It works as a perceptual control loop: **perceive** a number, compare it with its **reference**, **act** to close the gap, then tune **weights** so the next loop acts better. It takes about eight tool calls. Report the result in two short sentences.
 
 Each Carry on N is one loop. Its output (the TOKENS.md line and the updated weights) is the input to Carry on N+1, so the loops nest down the chain: 1 → 2 → 3 → … A new number is made only when a chat passes its reference.
 
@@ -17,8 +17,8 @@ Each Carry on N is one loop. Its output (the TOKENS.md line and the updated weig
 
 - `mcp__ccd_session_mgmt__list_sessions` {"linked": true}, then `get_usage` for each session that is not archived.
 - **Over the reference and idle:** send it one line with `SendMessage`: "You are at <n>k tokens. Please run the fresh-start skill and carry on as the next Carry on session." Never message a session that is working or waiting on the user.
-- **Already carried forward** (a "Carry on" session was started from it): don't nudge it. List it for the user as one to archive.
-- **Finished and idle a day or more:** list it for the user as one to archive. Archive only on their yes.
+- **Already carried forward** (a "Carry on" session was started from it): don't nudge it. Step 5 archives it.
+- **Finished, idle a day or more, and not part of a chain:** list it for the user as one to archive.
 
 ## 2. Compare this hand-over with its references, then tune weights
 
@@ -36,3 +36,11 @@ For each skill the chat used (design-loop, click-to-frame, shorts-production…)
 ## 4. Shrink the fixed cost
 
 About 75k of every fresh start is the app's own setup: tools, connectors, skills. Read the `get_usage` categories. If MCP tools or the deferred-tool list (inside Messages) is large, tell the user which connectors this kind of work never uses, so they can switch them off for it. Never change connector or permission settings yourself.
+
+## 5. Tidy the chain: two rows per topic
+
+Done without asking (the user's standing choice; archiving can be undone):
+- **Index.** Add this chat's line to `CARRY_INDEX_<topic>.md` (path in the hand-over note; create it in the notes folder if missing, with a line for each older chat of the chain): `| N | date | session id | hand-over note path | one-line summary | skills/lessons changed |`.
+- **Archive.** `archive_session` every older chat of this chain except the newest previous one, Carry on N. Never archive a chat that is working or waiting on the user; leave it and say so.
+- **Rename** Carry on N to "Carry on 1–N: <topic> (archive)" (N = 1: "Carry on 1: <topic> (archive)").
+- **Check** with `list_sessions` {"linked": true} that the topic shows two rows.
