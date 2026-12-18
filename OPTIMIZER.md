@@ -42,5 +42,5 @@ About 75k of every fresh start is the app's own setup: tools, connectors, skills
 Done without asking (the user's standing choice; archiving can be undone):
 - **Index.** Add this chat's line to `CARRY_INDEX_<topic>.md` (path in the hand-over note; create it in the notes folder if missing, with a line for each older chat of the chain): `| N | date | session id | hand-over note path | one-line summary | skills/lessons changed |`.
 - **Archive.** `archive_session` every older chat of this chain except the newest previous one, Carry on N. Never archive a chat that is working or waiting on the user; leave it and say so. Archiving a chat also archives its idle side sessions, so Carry on N may go with it: `unarchive_session` it straight after. If auto mode blocks the archive, ask the user once.
-- **Rename** Carry on N to "<topic>: Archive Carry on 1–N" (N = 1: "<topic>: Archive Carry on 1").
+- **Rename** Carry on N to "<topic>: Carry on 1–N (archive)" (N = 1: "<topic>: Carry on 1 (archive)").
 - **Check** with `list_sessions` {"linked": true} that the topic shows two rows.
