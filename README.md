@@ -66,6 +66,12 @@ About 75k of each "after" figure is the app's own fixed setup (tools, connectors
 
 ## Install
 
+**Easiest:** paste this into Claude Code and it installs itself:
+
+> Install the Click-to-Carry skill from https://github.com/SysconAustralia/click-to-carry into my skills folder as `fresh-start`, then add its one line to my global CLAUDE.md.
+
+Or by hand:
+
 Copy this folder into your skills folder as `fresh-start`:
 - Claude Code: `~/.claude/skills/fresh-start/` (Windows: `C:\Users\<you>\.claude\skills\fresh-start\`)
 
