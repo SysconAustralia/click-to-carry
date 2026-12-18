@@ -63,7 +63,7 @@ def main() -> None:
         "Ask the user once, in one plain line, whether to optimize this chat now, "
         "unless they already said yes. Only if they say yes: (1) follow the fresh-start "
         "skill (~/.claude/skills/fresh-start/SKILL.md): write a short hand-over note "
-        "and start the next session titled 'Carry on N: <topic>' (N = this chat's "
+        "and start the next session titled '<topic>: Carry on N' (N = this chat's "
         "number + 1, or 1); (2) in that brief, tell the new session to set up the "
         "self-tuning loop for this chat's own skill per fresh-start/ADOPT.md, creating "
         "the skill if there is none, and to run OPTIMIZER.md. If they say no or "

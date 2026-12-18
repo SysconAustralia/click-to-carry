@@ -10,7 +10,7 @@ Every step of an AI chat re-reads the whole conversation. A chat at 300k tokens 
 
 ## How it works
 
-1. **Carry on.** When a chat passes about 150k tokens, the agent writes a short hand-over note (~1,300 tokens: facts, file paths, open items, rules, no history). It then starts a new session titled **Carry on 1: <topic>**. The next one is **Carry on 2**, then **3**, and so on.
+1. **Carry on.** When a chat passes about 150k tokens, the agent writes a short hand-over note (~1,300 tokens: facts, file paths, open items, rules, no history). It then starts a new session titled **<topic>: Carry on 1**. The next one is **Carry on 2**, then **3**, and so on.
 2. **Optimize.** Each new session runs a small optimizer built as a **perceptual control (PCT) loop**: perceive a number, compare it with its target, act, then tune.
    - It checks every open chat and nudges any long, idle one to carry on the same way.
    - It compares its own fresh-start token count and note size with their targets.
@@ -50,7 +50,7 @@ Copy this folder into your skills folder as `fresh-start`:
 
 Then add one line to your global `CLAUDE.md` so every session knows about it:
 
-> When a session's context passes about 150k tokens, follow the `fresh-start` skill and carry the chat forward as "Carry on N: <topic>".
+> When a session's context passes about 150k tokens, follow the `fresh-start` skill and carry the chat forward as "<topic>: Carry on N".
 
 ### Make it automatic (Claude Code hook)
 

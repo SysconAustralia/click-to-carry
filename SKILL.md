@@ -29,7 +29,7 @@ Act without asking: carry on, archive and rename carried-forward chats, nudge ch
 3. **Merge what was learned into the skill.** Before handing over, write new steps and gotchas into the topic's skill and tune its `weights.json` (`ADOPT.md`). No skill yet: write a small one next to this one.
 4. **Write the hand-over note** in the shared notes folder, ~1,300 tokens or less, facts only, applying the active lessons in `weights.json`:
    ```
-   # Hand-over: Carry on N: <topic> (<date>)
+   # Hand-over: <topic>: Carry on N (<date>)
    Run get_usage first, before reading anything else.
    Skill for the next task: <name + path>
    Index: <path to CARRY_INDEX_<topic>.md>
@@ -38,12 +38,12 @@ Act without asking: carry on, archive and rename carried-forward chats, nudge ch
    ## Open items  in priority order
    ## Rules       what to ask about, what never to do, what not to redo
    ```
-5. **Start the new session** without asking: one line, "Starting a new session to carry this on: <title>", then `start_session` (initiation "user_asked", context "fresh", title **Carry on N: <topic>**; N is the last number in this chain + 1, an unnumbered chat means N = 1). Its brief opens: "Carrying forward from <old session>: read <note path> first. You are Carry on N: <topic>; if your title doesn't say so, rename yourself (`set_session_title`, "self")." The old session stops working on the moved task.
+5. **Start the new session** without asking: one line, "Starting a new session to carry this on: <title>", then `start_session` (initiation "user_asked", context "fresh", title **<topic>: Carry on N**; N is the last number in this chain + 1, an unnumbered chat means N = 1). Its brief opens: "Carrying forward from <old session>: read <note path> first. You are <topic>: Carry on N; if your title doesn't say so, rename yourself (`set_session_title`, "self")." The old session stops working on the moved task.
 6. **The new session logs, optimizes and tidies:** a line in `TOKENS.md` (date, move, tokens per step before, after = its first `get_usage`, note size), a line in the index, then `OPTIMIZER.md`, which also archives the chain (its step 5).
 
 ## Two rows per topic
 
-- **Archive the chain.** Once Carry on N+1 has logged and optimized, it archives every older chat of the chain (`archive_session`, which can be undone) except the newest previous one, Carry on N. It renames that one **Archive Carry on 1–N: <topic>** ("Archive Carry on 1: <topic>" when N = 1). The list then shows two rows: the archive row and the live chat under it.
+- **Archive the chain.** Once Carry on N+1 has logged and optimized, it archives every older chat of the chain (`archive_session`, which can be undone) except the newest previous one, Carry on N. It renames that one **<topic>: Archive Carry on 1–N** ("<topic>: Archive Carry on 1" when N = 1). The list then shows two rows: the archive row and the live chat under it.
 - **Index** `CARRY_INDEX_<topic>.md`, in the notes folder named in the hand-over note, one line per chat:
   `| N | date | session id | hand-over note path | one-line summary | skills/lessons changed |`
 - **Going back.** "Go back to Carry on 8": read the index, then `unarchive_session` for that id, or `search_session_transcripts` to quote it. No need to ask.
