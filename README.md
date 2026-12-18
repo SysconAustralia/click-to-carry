@@ -10,7 +10,7 @@ Every step of an AI chat re-reads the whole conversation. A chat at 300k tokens 
 
 ## How it works
 
-1. **Carry on.** When a chat passes about 150k tokens, the agent writes a short hand-over note (~1,300 tokens: facts, file paths, open items, rules, no history). It then starts a new session titled **<topic>: Carry on 1**. The next one is **Carry on 2**, then **3**, and so on.
+1. **Carry on.** When a chat passes about 150k tokens, the agent writes a short hand-over note (~1,300 tokens: facts, file paths, open items, rules, no history). It then starts a new session titled after its topic, for example **Redesign tools: Carry on 1**. The next one is **Carry on 2**, then **3**, and so on.
 2. **Optimize.** Each new session runs a small optimizer built as a **perceptual control (PCT) loop**: perceive a number, compare it with its target, act, then tune.
    - It checks every open chat and nudges any long, idle one to carry on the same way.
    - It compares its own fresh-start token count and note size with their targets.
@@ -45,7 +45,7 @@ Redesign tools: Carry on 7               ← the live chat
 
 - **Claude desktop app, Code tab:** fully automatic. The skill measures the chat, starts the next Carry on, archives and renames the old chats, and keeps the index, using the app's own session tools.
 - **Claude Code in a terminal:** the skill and hook work. Without the desktop app's session tools, start the new chat yourself from the hand-over note, and archive old ones by hand.
-- **Claude.ai chats:** add the skill folder as a custom skill. It writes the hand-over note for you; paste it into a new chat and name the chat "<topic>: Carry on N".
+- **Claude.ai chats:** add the skill folder as a custom skill. It writes the hand-over note for you; paste it into a new chat and name the chat "Topic: Carry on N".
 
 The first time it archives a chat, your app may ask you to allow it. Archiving can always be undone.
 
@@ -71,7 +71,7 @@ Copy this folder into your skills folder as `fresh-start`:
 
 Then add one line to your global `CLAUDE.md` so every session knows about it:
 
-> When a session's context passes about 150k tokens, follow the `fresh-start` skill and carry the chat forward as "<topic>: Carry on N", archiving older ones as "<topic>: Carry on 1–N (archive)".
+> When a session's context passes about 150k tokens, follow the `fresh-start` skill and carry the chat forward as "Topic: Carry on N", archiving older ones as "Topic: Carry on 1–N (archive)".
 
 ### Make it automatic (Claude Code hook)
 
