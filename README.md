@@ -73,6 +73,8 @@ About 75k of each "after" figure is the app's own fixed setup (tools, connectors
 /plugin install click-to-carry@syscon-australia
 ```
 
+**Claude directory version** (folder [directory/](directory)): the same skill with no automatic check. Claude offers to carry on at about 150k tokens, and once more near 200k. Install from GitHub (above) for the automatic check.
+
 **Or just ask Claude Code:**
 
 > Install the Click-to-Carry skill from https://github.com/SysconAustralia/click-to-carry: copy its `skills/fresh-start` folder into my skills folder, then add its one line to my global CLAUDE.md.
