@@ -1,0 +1,19 @@
+{
+  "name": "click-to-carry",
+  "version": "1.0.0",
+  "description": "Save millions of tokens: carry a long Claude chat into a fresh one (44-75% fewer tokens on every step), keep two rows per topic, and let it tune itself as it goes.",
+  "author": {
+    "name": "Syscon Australia",
+    "url": "https://sysconaustralia.com.au"
+  },
+  "homepage": "https://github.com/SysconAustralia/click-to-carry",
+  "repository": "https://github.com/SysconAustralia/click-to-carry",
+  "license": "MIT",
+  "keywords": [
+    "tokens",
+    "context",
+    "skill",
+    "carry-on",
+    "optimizer"
+  ]
+}

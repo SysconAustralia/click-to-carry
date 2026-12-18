@@ -15,6 +15,7 @@ from pathlib import Path
 
 THRESHOLD = int(os.environ.get("CLICK_TO_CARRY_THRESHOLD", "150000"))
 STATE = Path.home() / ".claude" / "click-to-carry" / "fired"
+SKILL_DIR = Path(__file__).resolve().parent.parent  # the fresh-start skill folder
 TAIL_BYTES = 400_000
 
 
@@ -62,11 +63,11 @@ def main() -> None:
         f"Click-to-Carry: this chat is about {tokens:,} tokens (limit {THRESHOLD:,}). "
         "Ask the user once, in one plain line, whether to optimize this chat now, "
         "unless they already said yes. Only if they say yes: (1) follow the fresh-start "
-        "skill (~/.claude/skills/fresh-start/SKILL.md): write a short hand-over note "
+        f"skill ({SKILL_DIR / 'SKILL.md'}): write a short hand-over note "
         "and start the next session titled '<topic>: Carry on N' (N = this chat's "
         "number + 1, or 1); (2) in that brief, tell the new session to set up the "
-        "self-tuning loop for this chat's own skill per fresh-start/ADOPT.md, creating "
-        "the skill if there is none, and to run OPTIMIZER.md. If they say no or "
+        f"self-tuning loop for this chat's own skill per {SKILL_DIR / 'ADOPT.md'}, creating "
+        f"the skill if there is none, and to run {SKILL_DIR / 'OPTIMIZER.md'}. If they say no or "
         "ignore it, carry on normally and don't ask again."
     )
     out = {"hookSpecificOutput": {"hookEventName": event, "additionalContext": plan}}

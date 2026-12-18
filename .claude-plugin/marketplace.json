@@ -1,0 +1,15 @@
+{
+  "name": "syscon-australia",
+  "owner": {
+    "name": "Syscon Australia",
+    "url": "https://sysconaustralia.com.au"
+  },
+  "plugins": [
+    {
+      "name": "click-to-carry",
+      "source": "./",
+      "description": "Save millions of tokens: carry a long Claude chat into a fresh one (44-75% fewer tokens on every step), keep two rows per topic, and let it tune itself as it goes.",
+      "version": "1.0.0"
+    }
+  ]
+}

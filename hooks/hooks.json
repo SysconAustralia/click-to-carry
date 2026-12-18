@@ -1,0 +1,27 @@
+{
+  "description": "Click-to-Carry: offers once to carry a chat over 150k tokens into a fresh session. Acts only on a yes.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/fresh-start/hooks/carry_check.py\" 2>/dev/null || python \"${CLAUDE_PLUGIN_ROOT}/skills/fresh-start/hooks/carry_check.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/fresh-start/hooks/carry_check.py\" 2>/dev/null || python \"${CLAUDE_PLUGIN_ROOT}/skills/fresh-start/hooks/carry_check.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
