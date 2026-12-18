@@ -38,7 +38,7 @@ Act without asking: carry on, archive and rename carried-forward chats, nudge ch
    ## Open items  in priority order
    ## Rules       what to ask about, what never to do, what not to redo
    ```
-5. **Start the new session** without asking: one line, "Starting a new session to carry this on: <title>", then `start_session` (initiation "user_asked", context "fresh", title **<topic>: Carry on N**; N is the last number in this chain + 1, an unnumbered chat means N = 1). Its brief opens: "Carrying forward from <old session>: read <note path> first. You are <topic>: Carry on N; if your title doesn't say so, rename yourself (`set_session_title`, "self")." The old session stops working on the moved task.
+5. **Start the new session** without asking: one line, "Starting a new session to carry this on: <title>", then `start_session` (initiation "user_asked", context "fresh", title **<topic>: Carry on N**; N is the last number in this chain + 1, an unnumbered chat means N = 1). Its brief opens: "Carrying forward from <old session>: read <note path> first. You are <topic>: Carry on N; if your title doesn't say so, rename yourself (`set_session_title`, "self")." The old session stops working on the moved task. **Voice call:** if the user is on a voice call started from this chat, end with a line said plainly: "Your voice call stays with this chat and will stop here. To keep talking, start the call again in <topic>: Carry on N" (link the new chat). A call can't move between chats by itself.
 6. **The new session logs, optimizes and tidies:** a line in `TOKENS.md` (date, move, tokens per step before, after = its first `get_usage`, note size), a line in the index, then `OPTIMIZER.md`, which also archives the chain (its step 5).
 
 ## Two rows per topic
