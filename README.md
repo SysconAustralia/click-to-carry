@@ -2,7 +2,7 @@
 
 # Click-to-Carry
 
-**Carry a long AI chat forward into a fresh one, and let it tune itself as it goes.** It's a free skill for Claude Code and other agents that read skills, from [Syscon Australia](https://sysconaustralia.com.au).
+**Save millions of tokens.** Carry a long AI chat forward into a fresh one, with 44–75% fewer tokens on every step, and let it tune itself as it goes. It's a free skill for Claude Code and other agents that read skills, from [Syscon Australia](https://sysconaustralia.com.au).
 
 ## Why
 
