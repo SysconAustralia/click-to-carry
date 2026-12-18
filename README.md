@@ -49,6 +49,22 @@ Then add one line to your global `CLAUDE.md` so every session knows about it:
 
 > When a session's context passes about 150k tokens, follow the `fresh-start` skill and carry the chat forward as "Carry on N: <topic>".
 
+### Make it automatic (Claude Code hook)
+
+[hooks/carry_check.py](hooks/carry_check.py) runs each time you send a message. It reads only the chat's token count from the local transcript, never the text, and sends nothing anywhere. If the chat is over 150k tokens, it tells Claude to carry the chat forward first, so old long chats carry themselves forward on your next message without you asking. It fires once per chat. Add it to `~/.claude/settings.json`, using the full path to where you copied the folder:
+
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "python /full/path/to/.claude/skills/fresh-start/hooks/carry_check.py" } ] }
+    ]
+  }
+}
+```
+
+Set `CLICK_TO_CARRY_THRESHOLD` to change the limit, or `CLICK_TO_CARRY_OFF=1` to pause it.
+
 The automatic parts (measuring tokens, starting and renaming sessions, messaging other chats) use the Claude desktop app's session tools. In any other chat app, do the same steps by hand: copy the note into a new chat and name it Carry on N.
 
 ## Files
@@ -60,6 +76,7 @@ The automatic parts (measuring tokens, starting and renaming sessions, messaging
 | [weights.json](weights.json) | Weighted lessons for writing hand-over notes |
 | [ADOPT.md](ADOPT.md) | How any other skill takes on the same self-tuning loop |
 | [TOKENS.md](TOKENS.md) | Our measured savings; add your own lines |
+| [hooks/carry_check.py](hooks/carry_check.py) | Optional hook: carries long chats forward automatically |
 
 ## Licence
 
