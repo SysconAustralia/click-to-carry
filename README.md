@@ -30,9 +30,28 @@ Carry on 1  →  Carry on 2  →  Carry on 3  →  (Carry on 4 only if needed)
         └────────── shared weighted lessons + token log ──────────┘
 ```
 
+## What your chat list looks like
+
+Each topic keeps just two rows, however many times it has carried on:
+
+```
+Redesign tools: Carry on 1–6 (archive)   ← every older chat, archived and indexed
+Redesign tools: Carry on 7               ← the live chat
+```
+
+**Going back:** say "go back to Carry on 4". The chat reads the topic's index (`CARRY_INDEX_<topic>.md`), then brings that chat back from the archive, or searches it and quotes what you need. You don't have to find it yourself.
+
+## Use it in Claude
+
+- **Claude desktop app, Code tab:** fully automatic. The skill measures the chat, starts the next Carry on, archives and renames the old chats, and keeps the index, using the app's own session tools.
+- **Claude Code in a terminal:** the skill and hook work. Without the desktop app's session tools, start the new chat yourself from the hand-over note, and archive old ones by hand.
+- **Claude.ai chats:** add the skill folder as a custom skill. It writes the hand-over note for you; paste it into a new chat and name the chat "<topic>: Carry on N".
+
+The first time it archives a chat, your app may ask you to allow it. Archiving can always be undone.
+
 ## Results so far
 
-Four real carry-forwards (18 Dec 2026), measured with the Claude desktop app's context meter:
+Six real carry-forwards (18 Dec 2026), measured with the Claude desktop app's context meter:
 
 | Chat | Tokens per step before | After | Saved |
 |---|---|---|---|
@@ -40,8 +59,10 @@ Four real carry-forwards (18 Dec 2026), measured with the Claude desktop app's c
 | Video production | 295,874 | 119,191 | 60% |
 | Website traffic | 227,916 | 128,304 | 44% |
 | Book publishing | 300,728 | 116,937 | 61% |
+| Building this skill (a chain: Carry on 1 → 2) | ~275,000 | 116,632 | 58% |
+| Image-heavy analysis | 438,514 | 110,634 | 75% |
 
-About 75k of each "after" figure is the app's own fixed setup (tools, connectors, skills), not the note. These are our results from four runs, not a guarantee. Details are in [TOKENS.md](TOKENS.md).
+About 75k of each "after" figure is the app's own fixed setup (tools, connectors, skills), not the note. These are our results from six runs, not a guarantee. Details are in [TOKENS.md](TOKENS.md).
 
 ## Install
 
@@ -50,7 +71,7 @@ Copy this folder into your skills folder as `fresh-start`:
 
 Then add one line to your global `CLAUDE.md` so every session knows about it:
 
-> When a session's context passes about 150k tokens, follow the `fresh-start` skill and carry the chat forward as "<topic>: Carry on N".
+> When a session's context passes about 150k tokens, follow the `fresh-start` skill and carry the chat forward as "<topic>: Carry on N", archiving older ones as "<topic>: Carry on 1–N (archive)".
 
 ### Make it automatic (Claude Code hook)
 
@@ -79,8 +100,8 @@ The automatic parts (measuring tokens, starting and renaming sessions, messaging
 
 | File | What it is |
 |---|---|
-| [SKILL.md](SKILL.md) | The steps: measure, hand over, start Carry on N, log, optimize |
-| [OPTIMIZER.md](OPTIMIZER.md) | The PCT loop that runs in every new Carry on session |
+| [SKILL.md](SKILL.md) | The steps: measure, merge lessons into the skill, hand over, start Carry on N, log, optimize, archive and index |
+| [OPTIMIZER.md](OPTIMIZER.md) | The PCT loop that runs in every new Carry on session, ending with the two-rows tidy |
 | [weights.json](weights.json) | Weighted lessons for writing hand-over notes |
 | [ADOPT.md](ADOPT.md) | How any other skill takes on the same self-tuning loop |
 | [TOKENS.md](TOKENS.md) | Our measured savings; add your own lines |
