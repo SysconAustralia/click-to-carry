@@ -4,6 +4,8 @@
 
 **Save millions of tokens.** Carry a long AI chat forward into a fresh one, with 44–75% fewer tokens on every step, and let it tune itself as it goes. It's a free skill for Claude Code and other agents that read skills, from [Syscon Australia](https://sysconaustralia.com.au).
 
+**Quick install (Claude desktop app):** download [click-to-carry-plugin.zip](https://github.com/SysconAustralia/click-to-carry/raw/main/click-to-carry-plugin.zip), then in Claude open **Customize → Plugins → Upload plugin** and choose that zip. Don't upload GitHub's green "Download ZIP" of the whole repo: it holds two plugin files and is refused. Then, in any long chat, type **"carry on"**.
+
 ## Why
 
 Every step of an AI chat re-reads the whole conversation. A chat at 300k tokens pays for 300k tokens on every single step, even for a one-line reply. Click-to-Carry keeps chats short without losing the work.
@@ -65,6 +67,8 @@ Six real carry-forwards (18 Dec 2026), measured with the Claude desktop app's co
 About 75k of each "after" figure is the app's own fixed setup (tools, connectors, skills), not the note. These are our results from six runs, not a guarantee. Details are in [TOKENS.md](skills/fresh-start/TOKENS.md).
 
 ## Install
+
+**Claude desktop app (easiest):** upload [click-to-carry-plugin.zip](https://github.com/SysconAustralia/click-to-carry/raw/main/click-to-carry-plugin.zip) under **Customize → Plugins → Upload plugin**. It's the [directory/](directory) version as one ready-made plugin, shown as **Click-to-Carry** (its skill inside is called fresh-start).
 
 **Plugin (recommended): two commands in Claude Code.** This installs the skill and the automatic check together:
 
