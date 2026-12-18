@@ -9,6 +9,11 @@ Every step of a chat re-reads its whole history, so a long chat pays its full si
 
 Session tools named here (`get_usage`, `start_session`, `set_session_title`, `list_sessions`, `SendMessage`) are the Claude desktop app's (Code tab). Where they don't exist, do the same steps by hand: open a new chat, paste the note, rename the chat.
 
+## When it starts
+
+- **With the hook on:** the chat is checked when it opens, and again on your first message. Opening a chat may not count as an event in every app, so if no question shows, send any message (even "hi"). The question "Optimize this chat?" then comes before anything else. It acts only on a yes, and asks once per chat.
+- **Without the hook:** nothing runs on its own. Type "carry on" or "optimize this chat" to start it.
+
 ## Steps
 
 1. **Measure first**, before reading anything else. `get_usage` (self): write down `tokensUsed` and the Messages share.

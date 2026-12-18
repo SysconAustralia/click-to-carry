@@ -66,6 +66,8 @@ Then add one line to your global `CLAUDE.md` so every session knows about it:
 }
 ```
 
+Opening a chat may not count as an event in every app. If no question shows when you open a long chat, send any message (even "hi") and the question comes first.
+
 Set `CLICK_TO_CARRY_THRESHOLD` to change the limit, or `CLICK_TO_CARRY_OFF=1` to pause it.
 
 The automatic parts (measuring tokens, starting and renaming sessions, messaging other chats) use the Claude desktop app's session tools. In any other chat app, do the same steps by hand: copy the note into a new chat and name it Carry on N.
