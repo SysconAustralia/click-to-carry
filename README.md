@@ -61,6 +61,10 @@ The automatic parts (measuring tokens, starting and renaming sessions, messaging
 | [ADOPT.md](ADOPT.md) | How any other skill takes on the same self-tuning loop |
 | [TOKENS.md](TOKENS.md) | Our measured savings; add your own lines |
 
+## Licence
+
+[MIT](LICENSE). Copyright (c) 2026 Syscon Australia. You may use, change and share the skill files, as long as you keep the copyright notice and licence with them. The Click-to-Carry name and logo belong to Syscon Australia and are not covered by the licence.
+
 ## Also by Syscon Australia
 
 [Click-to-Frame](https://github.com/SysconAustralia/click-to-frame) is a set of free photo tools: frames, cut-outs, logo mock-ups and text on photos, with a connector for Claude.
