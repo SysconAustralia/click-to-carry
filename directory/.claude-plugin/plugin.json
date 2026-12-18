@@ -1,5 +1,6 @@
 {
   "name": "click-to-carry",
+  "displayName": "Click-to-Carry",
   "version": "1.0.0",
   "description": "Save millions of tokens: carry a long Claude chat into a fresh one (44-75% fewer tokens on every step), keep two rows per topic, and let it tune itself as it goes. Claude offers to carry on at about 150k tokens (no automatic hook).",
   "author": {
@@ -16,5 +17,8 @@
     "carry-on",
     "optimizer"
   ],
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://github.com/SysconAustralia/click-to-carry/blob/main/PRIVACY.md",
+  "supportUrl": "https://github.com/SysconAustralia/click-to-carry/issues",
+  "documentationUrl": "https://github.com/SysconAustralia/click-to-carry#readme"
 }
